@@ -2,7 +2,7 @@
 
 **抖音数据 API · 抖音评论采集 · 抖音视频数据接口 · 抖音用户主页 · 抖音热搜榜 · 星图达人数据 · 巨量算数指数。**
 
-这个仓库是 [okdata](https://okdata.online/zh/?src=gh-douyin-api) 的抖音接口示例：57 个接口在线可用、1 个即将上线，一个 API Key 调用，按次计费（$0.0025 起），不用订阅。不用登录平台账号，不用 Cookie，不开浏览器，所以也不存在账号被风控的问题。
+这个仓库是 [okdata](https://okdata.online/zh/?src=gh-douyin-api) 的抖音接口示例：55 个接口在线可用，一个 API Key 调用，按次计费（$0.0025 起），不用订阅。不用登录平台账号，不用 Cookie，不开浏览器，所以也不存在账号被风控的问题。
 
 [免费注册拿 Key（新 key 自带 $0.20 试用额度）](https://okdata.online/zh/signup/?src=gh-douyin-api) · [全部接口文档](https://okdata.online/zh/apis/?src=gh-douyin-api) · [接入 AI（MCP）](https://okdata.online/zh/mcp/?src=gh-douyin-api)
 
@@ -48,12 +48,9 @@
 | [抖音星图视频数据报告](https://okdata.online/zh/apis/douyin/xingtu/videos/get/?src=gh-douyin-api) | 按视频 ID 或链接取星图对一条抖音视频的数据报告：播放、点赞、评论、分享和收藏，加上完播率、互动率、时长、作者粉丝数和作者的星图达人 ID（可接着查达人数据）。只有星图收录的视频才有，多是星图达人的视频。 | $0.005 / 次 | `GET /v1/douyin/get/xingtu_video` |
 | [抖音直播间信息](https://okdata.online/zh/apis/douyin/live/rooms/get/?src=gh-douyin-api) | 按直播间号或 live.douyin.com 链接取抖音直播间此刻的情况：是否在播、标题、主播、开播时间、当前在线人数、累计观看人数、点赞数、小黄车里的商品数和封面。没在播的直播间返回 status 为 offline。 | $0.0025 / 次 | `GET /v1/douyin/live/rooms/get` |
 | [抖音账号开播状态](https://okdata.online/zh/apis/douyin/live/users/get/?src=gh-douyin-api) | 按账号 ID（sec_uid）或主页链接查抖音账号此刻是否在直播。在播时带直播间号和链接、标题、开播时间、当前在线和累计观看人数、封面；点赞和小黄车商品数在 douyin.live.rooms.get 里。没在播时返回 status 为 offline 和账号信息。 | $0.005 / 次 | `GET /v1/douyin/live/users/get` |
-| [抖音直播达人榜](https://okdata.online/zh/apis/douyin/live/streamers/trending/?src=gh-douyin-api) | 星图发布的抖音直播达人榜，可选最新一期的日榜、周榜或月榜，每榜 100 位：按商品类目的带货榜（销售额和 GPM 区间、带货商品数）、娱乐和游戏主播的头部榜（场次、场均观看、互动率），以及涨粉最快的黑马榜（涨粉数）。每位带名次、昵称、头像、粉丝数和星图达人 ID（可传给 douyin.live.streamers.metrics）。 | $0.007 / 次 | `GET /v1/douyin/live/streamers/trending` |
-| [抖音主播直播数据](https://okdata.online/zh/apis/douyin/live/streamers/metrics/?src=gh-douyin-api) | 按星图达人 ID 取这位抖音主播近 30 天或 90 天的直播数据：直播场次，以及平均每场的观看次数、观看人数、平均和最高同时在线、观众停留秒数、互动率和涨粉；带货的还有场均销售额和 GPM 区间、所卖商品的平均价格和商品数。可以只看带货、游戏或其他类型的场次。 | $0.045 / 次 | `GET /v1/douyin/live/streamers/metrics` |
+| [抖音直播达人榜](https://okdata.online/zh/apis/douyin/live/streamers/trending/?src=gh-douyin-api) | 星图发布的抖音直播达人榜，可选最新一期的日榜、周榜或月榜，每榜 100 位：按商品类目的带货榜（销售额和 GPM 区间、带货商品数）、娱乐和游戏主播的头部榜（场次、场均观看、互动率），以及涨粉最快的黑马榜（涨粉数）。每位带名次、昵称、头像、粉丝数和星图达人 ID。 | $0.007 / 次 | `GET /v1/douyin/live/streamers/trending` |
 | [抖音图文搜索](https://okdata.online/zh/apis/douyin/image_posts/search/?src=gh-douyin-api) | 按关键词搜抖音图文（多图轮播）：文案、全部图片、点赞、评论、分享和收藏、作者和话题。视频搜索不含这类内容。 | $0.075 / 次 | `GET /v1/douyin/image_posts/search` |
-| [抖音直播搜索](https://okdata.online/zh/apis/douyin/live/rooms/search/?src=gh-douyin-api) | 按名字或话题找抖音主播：每个匹配的账号是否正在直播、在播时的直播间标题，以及账号的抖音号、粉丝数和 sec_uid（可用于 douyin.live.users.get）。 | $0.075 / 次 | `GET /v1/douyin/live/rooms/search` |
 | [抖音视频转文字](https://okdata.online/zh/apis/douyin/videos/transcript/get/?src=gh-douyin-api) | 按视频 ID 或分享链接取抖音视频里说的话：全文和带时间的分段，由语音识别从视频声音转写。支持 30 分钟以内的视频，更长的会被拒绝。同一个视频再次查询直接返回已转好的文字。 | $0.06 / 次 | `GET /v1/douyin/get/video_transcript` |
-| [抖音图文作品图片取文字](https://okdata.online/zh/apis/douyin/notes/text/get/?src=gh-douyin-api) | 按作品 ID 读出抖音图文作品图片上的文字：每张图的文字（最多前 18 张）和合并后的全文，由文字识别读取，附作品自带的文案。同一个作品再次查询直接返回已读好的文字。 | 即将上线 | `GET /v1/douyin/notes/text/get` |
 | [抖音视频画面文字](https://okdata.online/zh/apis/douyin/videos/screen_text/get/?src=gh-douyin-api) | 按视频 ID 读出抖音视频画面上出现的文字：烧录字幕、花字和标题，从画面中抽帧读取（每 2 秒一帧；更长的视频均匀取 60 帧），带出现时间，重复的合并。说的话请用 douyin.videos.transcript.get。再次查询直接返回已读好的文字。 | $0.016 / 次 | `GET /v1/douyin/videos/screen_text/get` |
 | [抖音话题搜索](https://okdata.online/zh/apis/douyin/hashtags/search/?src=gh-douyin-api) | 按关键词搜抖音 #话题#，每页约 20 个：话题 ID（douyin.hashtags.videos.list 直接用）、名称、简介、播放量和参与人数。 | $0.022 / 次 | `GET /v1/douyin/search/hashtags` |
 | [抖音音乐搜索](https://okdata.online/zh/apis/douyin/music/search/?src=gh-douyin-api) | 按关键词搜抖音视频用的音乐和原声，每页约 10 首：音乐 ID、标题、作者、时长、封面、音频地址和使用它的作品数。 | $0.022 / 次 | `GET /v1/douyin/search/music` |
@@ -124,7 +121,7 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ## English
 
-Examples for the okdata Douyin API: 57 live endpoints behind one API key, pay per call from $0.0025, no platform login or cookies. Sign up at https://okdata.online/signup/?src=gh-douyin-api, docs at https://okdata.online/apis/?src=gh-douyin-api, MCP at https://okdata.online/mcp/?src=gh-douyin-api.
+Examples for the okdata Douyin API: 55 live endpoints behind one API key, pay per call from $0.0025, no platform login or cookies. Sign up at https://okdata.online/signup/?src=gh-douyin-api, docs at https://okdata.online/apis/?src=gh-douyin-api, MCP at https://okdata.online/mcp/?src=gh-douyin-api.
 
 ## License
 
