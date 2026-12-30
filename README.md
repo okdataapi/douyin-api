@@ -2,9 +2,9 @@
 
 **抖音数据 API · 抖音评论采集 · 抖音视频数据接口 · 抖音用户主页 · 抖音热搜榜 · 星图达人数据 · 巨量算数指数。**
 
-这个仓库是 [okdata](https://okdata.online/zh/?src=gh-douyin-api) 的抖音接口示例：104 个接口在线可用，一个 API Key 调用，按次计费（$0.0025 起），不用订阅。不用登录平台账号，不用 Cookie，不开浏览器，所以也不存在账号被风控的问题。
+这个仓库是 [okdata](https://okdata.online/zh/?src=gh-douyin-api) 的抖音接口示例：102 个接口在线可用，一个 API Key 调用，按次计费（$0.0025 起），不用订阅。不用登录平台账号，不用 Cookie，不开浏览器，所以也不存在账号被风控的问题。
 
-[免费注册拿 Key（新 key 自带 $0.20 试用额度）](https://okdata.online/zh/signup/?src=gh-douyin-api) · [全部接口文档](https://okdata.online/zh/apis/?src=gh-douyin-api) · [接入 AI（MCP）](https://okdata.online/zh/mcp/?src=gh-douyin-api)
+[免费注册拿 Key（新注册的账户一般自带 $0.20 试用额度）](https://okdata.online/zh/signup/?src=gh-douyin-api) · [全部接口文档](https://okdata.online/zh/apis/?src=gh-douyin-api) · [接入 AI（MCP）](https://okdata.online/zh/mcp/?src=gh-douyin-api)
 
 ## 接口清单
 
@@ -21,7 +21,7 @@
 | [抖音评论回复](https://okdata.online/zh/apis/douyin/comments/replies/list/?src=gh-douyin-api) | 按一级评论 ID 和所在视频 ID 取评论下的回复，一页一页取：内容、回复者、点赞、发布时间和 IP 属地。评论不存在时和没有回复一样，返回空结果，不报 404。 | $0.0025 / 次 | `GET /v1/douyin/list/comment_replies` |
 | [抖音话题视频](https://okdata.online/zh/apis/douyin/hashtags/videos/list/?src=gh-douyin-api) | 按话题 ID 取带这个话题的视频，可按抖音综合排序、最多点赞或最新发布：文案、作者、点赞、评论、分享、收藏和发布时间。 | $0.0025 / 次 | `GET /v1/douyin/list/hashtag_videos` |
 | [抖音账号搜索](https://okdata.online/zh/apis/douyin/users/search/?src=gh-douyin-api) | 按关键词找抖音账号，每页约 30 个：账号 ID（douyin.users.get 用的 sec_uid）、名称、头像、粉丝数、作品数和获赞总数。这里没有简介和认证，账号信息接口里有。 | $0.0025 / 次 | `GET /v1/douyin/search/users` |
-| [抖音视频播放量](https://okdata.online/zh/apis/douyin/videos/metrics/?src=gh-douyin-api) | 按 ID 或链接取一条视频此刻的数字：播放、点赞和分享。播放数是抖音多数接口不给的。不返回视频的其他信息；published_at 由视频 ID 推出（误差在一分钟内）。 | $0.0025 / 次 | `GET /v1/douyin/metrics/video` |
+| [抖音视频播放量](https://okdata.online/zh/apis/douyin/videos/metrics/?src=gh-douyin-api) | 按 ID 或链接取一条视频此刻的数字：播放、点赞和分享（偶尔不含分享数，这时 meta.unavailable 会注明）。播放数是抖音多数接口不给的。不返回视频的其他信息；published_at 由视频 ID 推出，是上传时间（误差在一分钟内），定时发布的作品会比实际发布时间早。 | $0.0025 / 次 | `GET /v1/douyin/metrics/video` |
 | [抖音相关视频](https://okdata.online/zh/apis/douyin/videos/related/?src=gh-douyin-api) | 按视频 ID 取抖音在这条视频旁推荐的相关视频，一次约 10 条：文案、作者、点赞、评论、分享和收藏。推荐每次可能不同；不存在的视频 ID 也会得到一批无关的推荐。 | $0.0025 / 次 | `GET /v1/douyin/related/videos` |
 | [抖音视频榜](https://okdata.online/zh/apis/douyin/videos/trending/?src=gh-douyin-api) | 抖音近 24 小时的视频榜之一：低粉爆款、高点赞率、高完播率、高涨粉率或视频总榜。每条带文案、播放、点赞、作者名称和粉丝数，以及这条视频带来的新粉丝。 | $0.0025 / 次 | `GET /v1/douyin/trending/videos` |
 | [抖音搜索框联想词](https://okdata.online/zh/apis/douyin/keywords/related/?src=gh-douyin-api) | 在抖音搜索框输入一个词时下拉给出的联想词（自动补全），按抖音列出的顺序，一次约 10 个。只有词和名次，没有指数。没有联想词时返回空列表。 | $0.022 / 次 | `GET /v1/douyin/related/keywords` |
@@ -39,7 +39,7 @@
 | [抖音星图达人资料](https://okdata.online/zh/apis/douyin/xingtu/creators/get/?src=gh-douyin-api) | 按星图达人 ID 取这位抖音达人在星图上的资料：昵称、头像、所在地、性别、粉丝数和内容类目。取一个时带抖音账号 ID（sec_uid）、抖音号、签约机构和内容标签；一次取多个（最多 50 个）时改为带植入和定制视频报价、预期 CPM（元）和预估播放量。 | $0.005 / 次 | `GET /v1/douyin/get/xingtu_creator` |
 | [抖音星图达人粉丝画像](https://okdata.online/zh/apis/douyin/xingtu/creators/audience/get/?src=gh-douyin-api) | 按星图达人 ID 取这位抖音达人的粉丝画像：性别、年龄、省份、城市（前十）、城市等级、兴趣、手机品牌、八大人群、消费品类和客单价各段的人数和占比，以及星图最近一次统计的时间。占比是这一段的人数除以所列各段的合计。 | $0.005 / 次 | `GET /v1/douyin/get/xingtu_creator_audience` |
 | [抖音星图达人传播数据](https://okdata.online/zh/apis/douyin/xingtu/creators/metrics/?src=gh-douyin-api) | 按星图达人 ID 取这位抖音达人近 30 天或 90 天视频的传播数据：视频数、播放中位数、平均点赞评论分享、互动率和完播率及其排名，以及预期千次播放成本和单次互动成本（元）。数据算的是全部视频，星图不单给商单视频的数。 | $0.005 / 次 | `GET /v1/douyin/metrics/xingtu_creator` |
-| [抖音星图达人作品表现](https://okdata.online/zh/apis/douyin/xingtu/creators/videos/list/?src=gh-douyin-api) | 按星图达人 ID 取这位抖音达人的视频，从新到旧，每页 20 条，带星图给的数据：播放、点赞、评论、完播率、互动率和时长。商单和日常视频混在一起，不做标注。达人不存在时和没有作品一样，返回空结果。 | $0.005 / 次 | `GET /v1/douyin/list/xingtu_creator_videos` |
+| [抖音星图达人作品表现](https://okdata.online/zh/apis/douyin/xingtu/creators/videos/list/?src=gh-douyin-api) | 按星图达人 ID 取这位抖音达人的视频，从新到旧，每页 20 条，带星图给的数据：播放、点赞、评论、完播率、互动率和时长。商单和日常视频混在一起，不做标注。达人不存在时和没有作品一样，返回空结果。 | $0.009 / 次 | `GET /v1/douyin/list/xingtu_creator_videos` |
 | [抖音星图达人内容热词](https://okdata.online/zh/apis/douyin/xingtu/creators/keywords/get/?src=gh-douyin-api) | 按星图达人 ID 取星图从这位抖音达人少量近期视频里提出的词，最多约 20 个，每个带出现次数（通常是个位数）。这些词常只来自一两条视频，可能是商单，不代表达人的整体内容；看内容方向请用内容分布接口。 | $0.0025 / 次 | `GET /v1/douyin/get/xingtu_creator_keyword` |
 | [抖音星图达人星图指数](https://okdata.online/zh/apis/douyin/xingtu/creators/scores/get/?src=gh-douyin-api) | 按星图达人 ID 取星图给这位抖音达人的六项指数：星图指数（综合）和传播、种草、转化、合作、性价比五个分项，每项带得分、同类达人平均分、名次和名次所在的前百分比。 | $0.009 / 次 | `GET /v1/douyin/get/xingtu_creator_score` |
 | [抖音星图达人内容分布](https://okdata.online/zh/apis/douyin/xingtu/creators/content_mix/get/?src=gh-douyin-api) | 按星图达人 ID 取这位抖音达人近期视频的内容分类：每一类的视频数和占比，用来看达人的内容是否集中在某个品类。 | $0.005 / 次 | `GET /v1/douyin/get/xingtu_creator_content_mix` |
@@ -51,17 +51,19 @@
 | [抖音星图相似达人](https://okdata.online/zh/apis/douyin/xingtu/creators/similar/?src=gh-douyin-api) | 按星图达人 ID 取星图认为和这位抖音达人相似的达人，最多 12 位，可按综合、内容、粉丝或商业能力来找。每位带昵称、头像、所在地、性别、粉丝数、类目、预估播放和预期 CPM（元），以及星图给的相似理由。一次给全。 | $0.0035 / 次 | `GET /v1/douyin/related/xingtu_creators` |
 | [抖音星图达人榜](https://okdata.online/zh/apis/douyin/xingtu/creators/trending/?src=gh-douyin-api) | 取星图品牌种草榜上某个行业本周或本月的前 5 位抖音达人，可选品牌优选榜、投流榜、高潜榜、带货榜和 A3 种草榜。每位带名次、上期名次、榜单分、粉丝数、平均播放、预期 CPM（元）、完成订单数区间和复购率区间。 | $0.0025 / 次 | `GET /v1/douyin/trending/xingtu_creators` |
 | [抖音星图营销活动详情](https://okdata.online/zh/apis/douyin/xingtu/campaigns/get/?src=gh-douyin-api) | 按营销日历里的活动 ID 取星图上的一个活动：名称、介绍、类型、阶段、招商期和活动期，以及招商权益档位和活动方案链接。 | $0.0025 / 次 | `GET /v1/douyin/get/xingtu_campaign` |
-| [抖音直播间信息](https://okdata.online/zh/apis/douyin/live/rooms/get/?src=gh-douyin-api) | 按直播间号或 live.douyin.com 链接取抖音直播间此刻的情况：是否在播、标题、主播、开播时间、当前在线人数、累计观看人数、点赞数、小黄车里的商品数和封面。没在播的直播间返回 status 为 offline。 | $0.0025 / 次 | `GET /v1/douyin/live/rooms/get` |
-| [抖音账号开播状态](https://okdata.online/zh/apis/douyin/live/users/get/?src=gh-douyin-api) | 按账号 ID（sec_uid）或主页链接查抖音账号此刻是否在直播。在播时带直播间号和链接、标题、开播时间、当前在线和累计观看人数、封面；点赞和小黄车商品数在 douyin.live.rooms.get 里。没在播时返回 status 为 offline 和账号信息。 | $0.005 / 次 | `GET /v1/douyin/live/users/get` |
+| [抖音直播间信息](https://okdata.online/zh/apis/douyin/live/rooms/get/?src=gh-douyin-api) | 按直播间号或 live.douyin.com 链接取抖音直播间此刻的情况：是否在播、标题、主播、开播时间、当前在线人数、点赞数和封面。累计观看人数和小黄车商品数只在部分结果里有，没有时 meta.unavailable 会列出。主播粉丝数见 douyin.live.users.get。同一个读数最长可能保持约 5 分钟，间隔更短的调用可能拿到相同的数字。没在播的直播间返回 status 为 offline。 | $0.0025 / 次 | `GET /v1/douyin/live/rooms/get` |
+| [抖音账号开播状态](https://okdata.online/zh/apis/douyin/live/users/get/?src=gh-douyin-api) | 按账号 ID（sec_uid）或主页链接查抖音账号此刻是否在直播。在播时带直播间号和链接、标题、开播时间、当前在线人数、封面和主播粉丝数；视结果不同，还会带点赞数或累计观看人数（缺的字段 meta.unavailable 会列出）。同一个读数最长可能保持约 5 分钟。没在播时返回 status 为 offline 和账号信息。 | $0.005 / 次 | `GET /v1/douyin/live/users/get` |
 | [抖音直播达人榜](https://okdata.online/zh/apis/douyin/live/streamers/trending/?src=gh-douyin-api) | 星图发布的抖音直播达人榜，可选最新一期的日榜、周榜或月榜，每榜 100 位：按商品类目的带货榜（销售额和 GPM 区间、带货商品数）、娱乐和游戏主播的头部榜（场次、场均观看、互动率），以及涨粉最快的黑马榜（涨粉数）。每位带名次、昵称、头像、粉丝数和星图达人 ID（可传给 douyin.xingtu.creators.get）。 | $0.007 / 次 | `GET /v1/douyin/live/streamers/trending` |
-| [抖音主播直播数据](https://okdata.online/zh/apis/douyin/live/streamers/metrics/?src=gh-douyin-api) | 按星图达人 ID 取这位抖音主播近 30 天或 90 天的直播数据：直播场次，以及平均每场的观看次数、观看人数、平均和最高同时在线、观众停留秒数和互动率；带货的还有场均销售额和 GPM 区间、所卖商品的平均价格和商品数。可以只看带货、游戏或其他类型的场次。 | $0.045 / 次 | `GET /v1/douyin/live/streamers/metrics` |
+| [抖音主播直播数据](https://okdata.online/zh/apis/douyin/live/streamers/metrics/?src=gh-douyin-api) | 按星图达人 ID 取这位抖音主播近 30 天或 90 天的直播数据：直播场次，以及平均每场的观看次数、观看人数、平均和最高同时在线、观众停留秒数和互动率；带货的还有场均销售额和 GPM 区间、所卖商品的平均价格和商品数。可以只看带货、游戏或其他类型的场次。 | $0.06 / 次 | `GET /v1/douyin/live/streamers/metrics` |
 | [抖音图文搜索](https://okdata.online/zh/apis/douyin/image_posts/search/?src=gh-douyin-api) | 按关键词搜抖音图文（多图轮播）：文案、全部图片、点赞、评论、分享和收藏、作者和话题。视频搜索不含这类内容。 | $0.045 / 次 | `GET /v1/douyin/image_posts/search` |
+| [抖音直播搜索](https://okdata.online/zh/apis/douyin/live/rooms/search/?src=gh-douyin-api) | 按关键词找抖音正在直播的直播间，每页 10 个，可一页页翻：宽泛的关键词有几十个，最多约 85 到 90 个。不能按城市筛选：把城市写进关键词（如 成都 露营），主播显示城市时 ext.host_city 里有。每个直播间带标题、链接、封面、在结果中的名次、开播时间、当前在线人数、累计观看人数和点赞数，以及主播的昵称、sec_uid（host.id，可用于 douyin.live.users.get，它会给出直播间号）、抖音号（host.username）和粉丝数；ext 里有场次 ID、主播的数字用户 ID，以及是否在卖货（开了购物车）。不含直播间号本身（id 为空）。某页不满 10 个不代表到底。 | $0.075 / 次 | `GET /v1/douyin/live/rooms/search` |
 | [抖音视频转文字](https://okdata.online/zh/apis/douyin/videos/transcript/get/?src=gh-douyin-api) | 按视频 ID 或分享链接取抖音视频里说的话：全文和带时间的分段，由语音识别从视频声音转写。支持 30 分钟以内的视频，更长的会被拒绝。同一个视频再次查询直接返回已转好的文字。 | $0.06 / 次 | `GET /v1/douyin/get/video_transcript` |
+| [抖音图文作品图片取文字](https://okdata.online/zh/apis/douyin/notes/text/get/?src=gh-douyin-api) | 按作品 ID 读出抖音图文作品图片上的文字：每张图的文字（最多前 18 张）和合并后的全文，由文字识别读取，附作品自带的文案。同一个作品再次查询直接返回已读好的文字。 | $0.009 / 次 | `GET /v1/douyin/notes/text/get` |
 | [抖音视频画面文字](https://okdata.online/zh/apis/douyin/videos/screen_text/get/?src=gh-douyin-api) | 按视频 ID 读出抖音视频画面上出现的文字：烧录字幕、花字和标题，从画面中抽帧读取（每 2 秒一帧；更长的视频均匀取 60 帧），带出现时间，重复的合并。说的话请用 douyin.videos.transcript.get。再次查询直接返回已读好的文字。 | $0.016 / 次 | `GET /v1/douyin/videos/screen_text/get` |
 | [抖音话题搜索](https://okdata.online/zh/apis/douyin/hashtags/search/?src=gh-douyin-api) | 按关键词搜抖音 #话题#，每页约 20 个：话题 ID（douyin.hashtags.videos.list 直接用）、名称、简介、播放量和参与人数。 | $0.022 / 次 | `GET /v1/douyin/search/hashtags` |
 | [抖音音乐搜索](https://okdata.online/zh/apis/douyin/music/search/?src=gh-douyin-api) | 按关键词搜抖音视频用的音乐和原声，每页约 10 首：音乐 ID、标题、作者、时长、封面、音频地址和使用它的作品数。 | $0.022 / 次 | `GET /v1/douyin/search/music` |
 | [抖音音乐详情](https://okdata.online/zh/apis/douyin/music/get/?src=gh-douyin-api) | 按音乐 ID 取一首抖音音乐或原声：标题、作者、专辑、时长、封面、音频地址、是否原声和使用它的作品数。 | $0.0025 / 次 | `GET /v1/douyin/get/music` |
-| [抖音视频/图集文件地址](https://okdata.online/zh/apis/douyin/videos/media/get/?src=gh-douyin-api) | 按作品 ID 或分享链接取抖音作品的文件地址：视频的各个清晰度（宽高、码率、大小；不需要 Referer 的 CDN 链接排在前面），视频自带的原声音频，或图集的全部图片，以及封面和时长。链接会过期，多数几小时内失效，请拿到后尽快下载。 | $0.0025 / 次 | `GET /v1/douyin/get/video_media` |
+| [抖音视频/图集文件地址](https://okdata.online/zh/apis/douyin/videos/media/get/?src=gh-douyin-api) | 按作品 ID 或分享链接取抖音作品的文件地址：视频的各个清晰度（宽高、码率、大小；不需要 Referer 的 CDN 链接排在前面），视频自带的原声音频，或图集的全部图片，以及封面和时长（时长可能为空）。链接会过期，多数几小时内失效，请拿到后尽快下载。 | $0.0025 / 次 | `GET /v1/douyin/get/video_media` |
 | [抖音热点榜](https://okdata.online/zh/apis/douyin/hotspots/list/?src=gh-douyin-api) | 抖音热点榜之一，每几分钟更新：热点总榜、上升热点榜、挑战热榜、近 24 小时搜索热榜、搜索飙升榜、热门内容词，或某个城市的热点榜。每条带排名、名称和热度（搜索类榜单为搜索量）。 | $0.0025 / 次 | `GET /v1/douyin/hotspots/list` |
 | [抖音话题热榜](https://okdata.online/zh/apis/douyin/hashtags/trending/?src=gh-douyin-api) | 抖音近 24 小时话题热榜，按热度排，或（board=rising）上升最快的话题：话题 ID 和名称、总播放、投稿数、榜单热度值和平均每条播放。 | $0.0025 / 次 | `GET /v1/douyin/hashtags/trending` |
 | [抖音热门账号榜](https://okdata.online/zh/apis/douyin/users/trending/?src=gh-douyin-api) | 抖音近 24 小时热门账号榜：账号 ID（douyin.users.get 用的 sec_uid）、名称、头像、粉丝、获赞总数和作品数，以及新增粉丝和新增点赞。 | $0.0025 / 次 | `GET /v1/douyin/users/trending` |
@@ -104,16 +106,12 @@
 | [抖音 DOU+ 达人搜索](https://okdata.online/zh/apis/douyin/douplus/creators/search/?src=gh-douyin-api) | DOU+ 达人广场某个分类下的创作者，每页 20 个：账号 ID（sec_uid）、主页链接、抖音号、昵称、头像和粉丝数。 | $0.0025 / 次 | `GET /v1/douyin/search/douplus_creators` |
 | [抖音热门内容词视频](https://okdata.online/zh/apis/douyin/hotspots/words/videos/list/?src=gh-douyin-api) | 按词取抖音热门内容词背后的视频（词来自 douyin.hotspots.list 的 board=words），约 30 条：文案、作者昵称和头像、发布时间、点赞、评论、分享、时长和封面。这个词须在近一天的热门内容词榜上。 | $0.005 / 次 | `GET /v1/douyin/list/hot_word_videos` |
 | [抖音账号数据概览](https://okdata.online/zh/apis/douyin/users/metrics/?src=gh-douyin-api) | 按账号 ID（sec_uid）或主页链接取一个抖音账号的数据：抖音号、昵称、头像、粉丝数、关注数、作品数和获赞数；ext 里有近期作品的表现：统计了多少条、作品类型分布、点赞/评论/分享/收藏的平均值、中位数和最高值、每周发布数、最新和最早一条的时间，以及表现最好的作品。 | $0.0035 / 次 | `GET /v1/douyin/metrics/user` |
-| [抖音星图达人连接用户](https://okdata.online/zh/apis/douyin/xingtu/creators/links/get/?src=gh-douyin-api) | 按星图达人 ID 取这位抖音达人在星图上的连接用户：总数、在同类达人中的位置、星图给的连接类型（传播、种草等），以及星图分的四个层级，每层带用户数、占比和同行业达人的中位数。用户来自哪里见 douyin.get.xingtu_creator_link_sources。 | $0.045 / 次 | `GET /v1/douyin/get/xingtu_creator_links` |
-| [抖音星图达人连接用户来源](https://okdata.online/zh/apis/douyin/xingtu/creators/link_sources/get/?src=gh-douyin-api) | 按星图达人 ID 取这位抖音达人在星图上连接用户的来源：达人自己的视频（个人）或星图订单视频（星图），各带用户数，以及用户经由的内容类目和子类目。总数和层级见 douyin.get.xingtu_creator_links。 | $0.045 / 次 | `GET /v1/douyin/get/xingtu_creator_link_sources` |
-| [抖音星图达人接单行业](https://okdata.online/zh/apis/douyin/xingtu/creators/order_industries/get/?src=gh-douyin-api) | 按星图达人 ID 取近 30 天或 90 天里在星图向这位抖音达人下单的品牌所在行业：每个行业一条，带它在达人订单中的占比（videos 为 null）；ext.subcategories 是各行业里的商品类目及占比。这段时间在星图没有订单的达人返回“不存在”。 | $0.045 / 次 | `GET /v1/douyin/get/xingtu_creator_order_industries` |
 | [抖音星图达人带货商品榜](https://okdata.online/zh/apis/douyin/xingtu/creators/products/list/?src=gh-douyin-api) | 按星图达人 ID 取近 30 天这位抖音达人视频和直播里表现最好的商品，最多 10 个：按销售额（默认）、新客数或好评率排。每个带商品 ID、链接、名称和图片；ext 里有名次，以及星图给的销售额、买家数和新客数区间（文字，不是精确值）。没有带货的达人返回空列表。 | $0.06 / 次 | `GET /v1/douyin/list/xingtu_creator_products` |
 | [抖音星图主播搜索](https://okdata.online/zh/apis/douyin/xingtu/anchors/search/?src=gh-douyin-api) | 按关键词（昵称、抖音号、星图 ID 或直播内容词）搜星图上的直播主播，每页 20 个：星图达人 ID、主页链接、昵称、头像、粉丝数和直播类目；ext 里有抖音 uid 和近 30 天的直播数据：场次、平均和峰值在线人数、场均观看人数和人次、场均时长和观看时长、互动率、近 15 天涨粉和星图直播订单数。视频达人见 douyin.search.xingtu_creators。 | $0.0025 / 次 | `GET /v1/douyin/search/xingtu_anchors` |
-| [抖音星图达人直播观众画像](https://okdata.online/zh/apis/douyin/xingtu/creators/live_audience/get/?src=gh-douyin-api) | 按星图达人 ID 取这位抖音达人直播间观众的画像：性别、年龄、省份、城市、城市等级、兴趣、手机品牌和八大人群各段的人数和占比，是星图给广告主看的数据。占比是这一段的人数除以所列各段的合计。星图没有直播观众数据的达人返回未找到。达人的粉丝画像用 douyin.get.xingtu_creator_audience。 | $0.045 / 次 | `GET /v1/douyin/get/xingtu_creator_live_audience` |
 | [抖音星图内容趋势指南（星图指南和案例）](https://okdata.online/zh/apis/douyin/xingtu/trend_guides/list/?src=gh-douyin-api) | 星图给广告主的「内容趋势指南」，约 70 篇报告和营销攻略，按星图给的顺序：标题、文章链接、封面，ext 里有所属行业（美妆、食饮、汽车等）、星图的分栏（content 或 hot）、一句话介绍和适用时段（from、to）。星图的营销案例用 douyin.list.xingtu_marketing_cases。 | $0.005 / 次 | `GET /v1/douyin/list/xingtu_trend_guides` |
 | [抖音星图营销案例（星图指南和案例）](https://okdata.online/zh/apis/douyin/xingtu/marketing_cases/list/?src=gh-douyin-api) | 星图给广告主看的「营销活动案例」，约 25 个，按星图给的顺序（不按时间）：标题、文章链接、封面和发布时间。星图的趋势报告用 douyin.list.xingtu_trend_guides。 | $0.005 / 次 | `GET /v1/douyin/list/xingtu_marketing_cases` |
-| [抖音星图达人种草数据](https://okdata.online/zh/apis/douyin/xingtu/creators/seeding/get/?src=gh-douyin-api) | 按星图达人 ID 取抖音达人视频的种草效果，统计近 30 天（默认）或近 90 天：星图给出的看后搜次数、看后搜率、视频搜索词点击率和 A3 人群（种草人群）增长的区间，以及各项超过的同类达人比例。星图视频（sponsored）和个人视频（personal）各一份；这段时间星图没有数据的那份为 null，两份都没有时返回未找到。达人的星图指数用 douyin.get.xingtu_creator_score。 | $0.045 / 次 | `GET /v1/douyin/get/xingtu_creator_seeding` |
-| [抖音星图达人合作记录](https://okdata.online/zh/apis/douyin/xingtu/creators/cooperation/get/?src=gh-douyin-api) | 按星图达人 ID 取抖音达人在星图上的合作记录，统计近 30 天（默认）或近 90 天：信用分（满分 100）、回复广告主消息的比例、接单数、当前进行中的订单数和同时进行中订单数的最大值。哪些行业找过他下单用 douyin.get.xingtu_creator_order_industries。 | $0.045 / 次 | `GET /v1/douyin/get/xingtu_creator_cooperation` |
+| [抖音星图 MCN 机构](https://okdata.online/zh/apis/douyin/xingtu/mcns/search/?src=gh-douyin-api) | 抖音星图（巨量星图）上的 MCN 机构，可按名称搜，不填则列出全部；每页 20 家，按旗下达人粉丝总数（默认）或签约达人数排序。每家机构返回名称和 logo、签约达人数和粉丝总数、星图综合评分、成长评分和星级（0 到 3 星）、擅长的内容类目、机构自我介绍（含联系方式的句子已去掉），以及三位头部达人和他们的星图 ID（可传给 douyin.get.xingtu_creator）。 | $0.012 / 次 | `GET /v1/douyin/search/xingtu_mcns` |
+| [抖音视频逐秒留存](https://okdata.online/zh/apis/douyin/videos/retention/get/?src=gh-douyin-api) | 按视频 ID 取一条抖音视频从头到尾的点赞和流失，取自巨量星图的视频报告：每 1 到 3 秒一个点（视频越长每段越长），每个点是这一段播放时收到的点赞数和在这一段停止观看的播放次数，最后一个点是看到结尾的播放次数。各点的停止次数相加就是曲线统计的播放次数，和视频的播放量可能略有出入。报告里没有曲线的视频（多是播放很少的）返回未找到。视频逐日数据用 douyin.history.video。 | $0.007 / 次 | `GET /v1/douyin/get/video_retention` |
 
 ## 快速开始
 
@@ -160,7 +158,7 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 **要登录平台账号吗？** 不用。数据是公开内容，okdata 在服务端获取，你的账号完全不参与。
 
-**怎么收费？** 每个接口单独定价，表里写的就是一次调用的价格；按条计费的接口按实际返回条数算。新 key 自带 $0.20 试用额度，没有订阅。价格页：https://okdata.online/zh/pricing/?src=gh-douyin-api ，计费说明：https://okdata.online/zh/docs/billing/?src=gh-douyin-api
+**怎么收费？** 每个接口单独定价，表里写的就是一次调用的价格；按条计费的接口按实际返回条数算。新注册的账户一般自带 $0.20 试用额度，没有订阅。价格页：https://okdata.online/zh/pricing/?src=gh-douyin-api ，计费说明：https://okdata.online/zh/docs/billing/?src=gh-douyin-api
 
 **和官方开放平台有什么区别？** 官方开放平台只能读授权给你的账号自己的数据，而且要企业资质和审核；这里是平台上任何人都能看到的公开数据，比如搜索结果、别人的笔记或视频、评论、热榜。
 
@@ -170,7 +168,7 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ## English
 
-Examples for the okdata Douyin API: 104 live endpoints behind one API key, pay per call from $0.0025, no platform login or cookies. Sign up at https://okdata.online/signup/?src=gh-douyin-api, docs at https://okdata.online/apis/?src=gh-douyin-api, MCP at https://okdata.online/mcp/?src=gh-douyin-api.
+Examples for the okdata Douyin API: 102 live endpoints behind one API key, pay per call from $0.0025, no platform login or cookies. Sign up at https://okdata.online/signup/?src=gh-douyin-api, docs at https://okdata.online/apis/?src=gh-douyin-api, MCP at https://okdata.online/mcp/?src=gh-douyin-api.
 
 ## License
 
